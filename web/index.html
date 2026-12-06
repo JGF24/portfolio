@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Julián Graña · Portfolio</title>
+  <meta name="description" content="Desarrollador web freelance: webs, bots de WhatsApp con IA, chatbots y automatizaciones para negocios. Freelance web developer: websites, AI WhatsApp bots, chatbots and automation.">
+  <meta property="og:title" content="Julián Graña · Portfolio">
+  <meta property="og:description" content="11 proyectos reales: webs, apps, bots de WhatsApp con IA y automatizaciones. · 11 real projects: websites, apps, AI WhatsApp bots and automation.">
+  <meta property="og:image" content="https://julian-dev.pages.dev/img/og.jpg">
+  <meta property="og:url" content="https://julian-dev.pages.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="es" href="https://julian-dev.pages.dev/?lang=es">
+  <link rel="alternate" hreflang="en" href="https://julian-dev.pages.dev/?lang=en">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1115'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' text-anchor='middle' fill='%23c4b5fd'%3EJG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <a href="#" class="brand">Julián<span>.</span></a>
+      <nav class="nav">
+        <a href="#proyectos" data-en="Projects">Proyectos</a>
+        <a href="#servicios" data-en="Services">Servicios</a>
+        <a class="nav__cta" href="#contacto" data-en="Contact">Contacto</a>
+        <button class="lang" id="lang" type="button" aria-label="Cambiar idioma / Change language">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero__in">
+      <img class="hero__foto" src="img/julian.jpg" alt="Julián Graña" width="112" height="112">
+      <p class="eyebrow" data-en="Freelance web developer · Spain">Desarrollador web freelance · España</p>
+      <h1 data-en-html="What I've <span>built</span>">Lo que he <span>construido</span></h1>
+      <p class="lead" data-en="11 real projects: websites, web and mobile apps with payments, databases, AI WhatsApp bots and automation. Three are live and in use, and the rest are complete demos you can try.">11 proyectos reales: webs, aplicaciones web y móviles con pagos, bases de datos, bots de WhatsApp con IA y automatizaciones. Tres están publicados y en uso, y el resto son demos completas que puedes probar.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#proyectos" data-en="See projects">Ver proyectos</a>
+        <a class="btn btn--ghost" href="#contacto" data-en="Let's talk">Hablemos</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="proyectos">
+
+    <article class="p" style="--acc:#1f8a5b">
+      <div class="p__img"><img src="img/cuentalimpia-2.jpg" alt="Calculadora de sueldo neto de CuentaLimpia" data-en-alt="CuentaLimpia net salary calculator" loading="lazy"></div>
+      <div class="p__body">
+        <span class="tag" data-en="Own website · live">Web propia · publicada</span>
+        <h2>CuentaLimpia</h2>
+        <p data-en="Payroll and tax calculators for Spain, updated to the 2026 rules.">Calculadoras de nómina e impuestos para España, con la normativa de 2026.</p>
+        <ul>
+          <li data-en="18 calculators: net salary, unemployment, severance, income tax…">18 calculadoras: sueldo neto, paro, finiquito, IRPF…</li>
+          <li data-en="In Spanish and Galician">En castellano y gallego</li>
+          <li data-en="Everything is calculated in your browser: nothing is stored">El cálculo se hace en tu navegador: no guarda nada</li>
+        </ul>
+        <div class="chips"><span>Next.js</span><span>TypeScript</span><span>SEO</span></div>
+        <a class="link" href="https://cuentalimpia.es" target="_blank" rel="noopener" data-en="Visit cuentalimpia.es →">Visitar cuentalimpia.es →</a>
+      </div>
+    </article>
+
+    <article class="p" style="--acc:#c0392b">
+      <div class="p__img"><img src="img/sorteamelo.jpg" alt="Ruleta aleatoria de Sórteamelo" data-en-alt="Sórteamelo random name wheel" loading="lazy"></div>
+      <div class="p__body">
+        <span class="tag" data-en="Own website · live">Web propia · publicada</span>
+        <h2>Sórteamelo</h2>
+        <p data-en="Free draws and generators, designed for mobile.">Sorteos y generadores gratis, pensados para el móvil.</p>
+        <ul>
+          <li data-en="Secret Santa over WhatsApp with encrypted links">Amigo invisible por WhatsApp con enlaces cifrados</li>
+          <li data-en="Spinning wheel, draws, team picker and name generators">Ruleta, sorteos, equipos y generadores de nombres</li>
+          <li data-en="Installs like an app, no sign-up needed">Se instala como una app y no pide registro</li>
+        </ul>
+        <div class="chips"><span>Next.js</span><span>React</span><span>PWA</span></div>
+        <a class="link" href="https://sorteamelo.es" target="_blank" rel="noopener" data-en="Visit sorteamelo.es →">Visitar sorteamelo.es →</a>
+      </div>
+    </article>
+
+    <article class="p" style="--acc:#f5c518">
+      <div class="p__img"><img src="img/psaber-2.jpg" alt="Galería de muestras de la web de Psaber" data-en-alt="Samples gallery on the Psaber website" loading="lazy"></div>
+      <div class="p__body">
+        <span class="tag" data-en="Real client · live">Cliente real · publicada</span>
+        <h2>Psaber</h2>
+        <p data-en="New website for an illustrator who takes Pokémon team commissions.">Nueva web para un ilustrador que hace encargos de equipos Pokémon.</p>
+        <ul>
+          <li data-en="From Google Sites to a fast, mobile-friendly website of its own">De Google Sites a una web propia, rápida y para móvil</li>
+          <li data-en="Clear prices, a samples gallery and contact">Precios claros, galería de muestras y contacto</li>
+          <li data-en="Live on the client's own domain with Cloudflare">Publicada en su dominio con Cloudflare</li>
+        </ul>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <a class="link" href="https://psaber.com" target="_blank" rel="noopener" data-en="Visit psaber.com →">Visitar psaber.com →</a>
+      </div>
+    </article>
+
+    <article class="p" style="--acc:#338ced">
+      <div class="p__img p__img--duo">
+        <img src="img/forja-gestion.jpg" alt="Página de estadísticas del panel del gimnasio" data-en-alt="Statistics page of the gym's dashboard" loading="lazy">
+        <img class="movil" src="img/forja-gestion-movil.jpg" alt="Reserva de clases desde el móvil" data-en-alt="Booking classes on a phone" loading="lazy">
+      </div>
+      <div class="p__body">
+        <span class="tag" data-en="Demo project · gym">Proyecto demo · gimnasio</span>
+        <h2 data-en="Gym management app">Aplicación de gestión para un gimnasio</h2>
+        <p data-en="A complete web app with user accounts, a database and payments. Members book and pay; the team runs everything from one dashboard.">Una aplicación web completa, con cuentas de usuario, base de datos y pagos. Los socios reservan y pagan; el equipo lo lleva todo desde un panel.</p>
+        <ul>
+          <li data-en="Accounts with three roles: member, trainer and admin">Cuentas con tres roles: socio, entrenador y administrador</li>
+          <li data-en="Class bookings with capacity limits, also from the WhatsApp bot">Reservas de clases con aforo, también desde el bot de WhatsApp</li>
+          <li data-en="Monthly subscriptions paid with Stripe">Cuotas mensuales que se pagan con Stripe</li>
+          <li data-en="Dashboard with members, attendance and statistics">Panel con socios, asistentes y estadísticas</li>
+        </ul>
+        <div class="chips"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>Stripe</span></div>
+        <a class="link" href="https://forja-gestion.julian-dev-es.workers.dev" target="_blank" rel="noopener" data-en="Try the demo (in Spanish) →">Probar la demo →</a>
+      </div>
+    </article>
+
+    <article class="p" style="--acc:#ff5a1f">
+      <div class="p__img"><img src="img/forja-app.jpg" alt="Tres pantallas de la app del gimnasio: entrar, clases y mi plan" data-en-alt="Three screens of the gym's app: sign in, classes and my plan" loading="lazy"></div>
+      <div class="p__body">
+        <span class="tag" data-en="Demo project · gym">Proyecto demo · gimnasio</span>
+        <h2 data-en="Mobile app for gym members">App móvil para los socios de un gimnasio</h2>
+        <p data-en="The gym's app for members, built with React Native. It shares its database with the management web app: a class booked on the phone shows up on the team's dashboard right away.">La app del gimnasio para los socios, hecha con React Native. Comparte la base de datos con la aplicación de gestión: lo que se reserva en el móvil aparece al momento en el panel del equipo.</p>
+        <ul>
+          <li data-en="Book and cancel classes, with live availability">Reservar y cancelar clases, con las plazas al momento</li>
+          <li data-en="Pay the monthly fee with Stripe from the app">Pagar la cuota con Stripe desde la app</li>
+          <li data-en="A reminder on the phone one hour before each class">Recordatorio en el móvil una hora antes de cada clase</li>
+          <li data-en="Tested on a real iPhone; the demo runs in the browser">Probada en un iPhone real; la demo se abre en el navegador</li>
+        </ul>
+        <div class="chips"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>Stripe</span></div>
+        <a class="link" href="https://forja-app.julian-dev-es.workers.dev" target="_blank" rel="noopener" data-en="Try the demo (in Spanish) →">Probar la demo →</a>
+      </div>
+    </article>
+
+    <article class="p" style="--acc:#25d366">
+      <div class="p__img p__img--duo">
+        <img src="img/whatsapp-panel.jpg" alt="Simulador del bot y panel del gimnasio" data-en-alt="Bot simulator and the gym's dashboard" loading="lazy">
+        <img class="movil" src="img/whatsapp-movil.jpg" alt="Conversación con el bot en un móvil real" data-en-alt="Chatting with the bot on a real phone" loading="lazy">
+      </div>
+      <div class="p__body">
+        <span class="tag" data-en="Demo project · gym">Proyecto demo · gimnasio</span>
+        <h2 data-en="AI WhatsApp assistant">Asistente de WhatsApp con IA</h2>
+        <p data-en="Answers customers and books classes on WhatsApp, using Meta's official API. Tested on a real phone.">Atiende y reserva clases por WhatsApp, con la API oficial de Meta. Probado en un móvil real.</p>
+        <ul>
+          <li data-en="Answers using the business's real information">Responde con la información real del negocio</li>
+          <li data-en="Bookings with capacity limits, no duplicates, synced to Google Calendar">Reservas con aforo, sin duplicados y en Google Calendar</li>
+          <li data-en="Ask for a human and the bot pauses and alerts the team">Si pides una persona, el bot se pausa y avisa al equipo</li>
+          <li data-en="WhatsApp, Instagram and Messenger with the same logic">WhatsApp, Instagram y Messenger con la misma lógica</li>
+        </ul>
+        <div class="chips"><span>Next.js</span><span>TypeScript</span><span>WhatsApp API</span><span data-en="AI (Claude)">IA (Claude)</span></div>
+      </div>
+    </article>
+
+    <article class="p" style="--acc:#ff5a1f">
+      <div class="p__img"><img src="img/chatbot.jpg" alt="Chatbot respondiendo en la web de Forja Gym" data-en-alt="Chatbot answering on the Forja Gym website" loading="lazy"></div>
+      <div class="p__body">
+        <span class="tag" data-en="Demo project · gym">Proyecto demo · gimnasio</span>
+        <h2 data-en="AI chatbot for a website">Chatbot con IA para una web</h2>
+        <p data-en="An assistant that answers customers 24 hours a day.">Un asistente que responde a los clientes las 24 horas.</p>
+        <ul>
+          <li data-en="Prices, timetables and classes, instantly">Precios, horarios y clases al momento</li>
+          <li data-en="Only uses the business's information: it never makes things up">Solo usa la información del negocio: no se inventa nada</li>
+          <li data-en="Saves the details of people who ask for a call back">Guarda los datos de quien pide que le llamen</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>JavaScript</span><span data-en="AI (Claude)">IA (Claude)</span></div>
+        <a class="link" href="https://jgf24.github.io/forja-gym/" target="_blank" rel="noopener" data-en="Try the demo →">Probar la demo →</a>
+      </div>
+    </article>
+
+    <article class="p" style="--acc:#c2506b">
+      <div class="p__img p__img--trio">
+        <img src="img/webs-peluqueria.jpg" alt="Web de ejemplo de una peluquería" data-en-alt="Demo website for a hair salon" loading="lazy">
+        <img src="img/webs-restaurante.jpg" alt="Web de ejemplo de un restaurante" data-en-alt="Demo website for a restaurant" loading="lazy">
+        <img src="img/webs-fisioterapia.jpg" alt="Web de ejemplo de una clínica de fisioterapia" data-en-alt="Demo website for a physiotherapy clinic" loading="lazy">
+      </div>
+      <div class="p__body">
+        <span class="tag" data-en="Demo project · 3 businesses">Proyecto demo · 3 negocios</span>
+        <h2 data-en="Websites for local businesses">Webs para negocios locales</h2>
+        <p data-en="A hair salon, a restaurant and a physio clinic, all built from the same template: a new business is ready in 1–2 days.">Peluquería, restaurante y fisioterapia, hechas con la misma plantilla: un negocio nuevo está listo en 1-2 días.</p>
+        <ul>
+          <li data-en="Each site comes from a single file with the business's details">Cada web sale de un solo archivo con los datos del negocio</li>
+          <li data-en="Live “open now” badge, prices, opening hours and reviews">Aviso de «abierto ahora», precios, horario y opiniones</li>
+          <li data-en="Bookings arrive on WhatsApp">Reservas que llegan por WhatsApp</li>
+        </ul>
+        <div class="chips"><span>Next.js</span><span>React</span><span>TypeScript</span></div>
+        <a class="link" href="https://jgf24.github.io/webs-negocio/" target="_blank" rel="noopener" data-en="See the 3 demos →">Ver las 3 demos →</a>
+      </div>
+    </article>
+
+    <article class="p" style="--acc:#ff6a2b">
+      <div class="p__img p__img--duo">
+        <img src="img/landing.jpg" alt="Landing page de Forja Gym" data-en-alt="Forja Gym landing page" loading="lazy">
+        <img class="movil" src="img/landing-movil.jpg" alt="Landing de Forja Gym en el móvil" data-en-alt="Forja Gym landing page on mobile" loading="lazy">
+      </div>
+      <div class="p__body">
+        <span class="tag" data-en="Demo project · gym">Proyecto demo · gimnasio</span>
+        <h2 data-en="Gym landing page">Landing page de gimnasio</h2>
+        <p data-en="A page that turns visitors into customers.">Una página que convierte visitas en clientes.</p>
+        <ul>
+          <li data-en="Interactive class timetable by day">Horario de clases interactivo por días</li>
+          <li data-en="Pricing, animated counters and a validated contact form">Precios, contadores animados y formulario validado</li>
+          <li data-en="Hand-built, no templates, and mobile-friendly">Hecha a mano, sin plantillas, y adaptada al móvil</li>
+        </ul>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <a class="link" href="https://jgf24.github.io/forja-gym/" target="_blank" rel="noopener" data-en="See the demo →">Ver la demo →</a>
+      </div>
+    </article>
+
+    <article class="p" style="--acc:#3f7dc4">
+      <div class="p__img p__img--duo">
+        <img src="img/excel-postgres.jpg" alt="Panel de ventas con las cifras del mes y gráficos" data-en-alt="Sales dashboard with monthly figures and charts" loading="lazy">
+        <img class="movil" src="img/excel-postgres-movil.jpg" alt="El panel de ventas en el móvil" data-en-alt="The sales dashboard on a phone" loading="lazy">
+      </div>
+      <div class="p__body">
+        <span class="tag" data-en="Demo project · shop">Proyecto demo · tienda</span>
+        <h2 data-en="From Excel to a database">De Excel a base de datos</h2>
+        <p data-en="A shop's hand-kept sales spreadsheet becomes a PostgreSQL database with a web dashboard.">El Excel de ventas de una tienda, llevado a mano, pasa a una base de datos PostgreSQL con su panel web.</p>
+        <ul>
+          <li data-en="Cleans the spreadsheet on import: duplicate customers, repeated rows and totals that don't add up">Limpia el Excel al importarlo: clientes duplicados, filas repetidas y totales que no cuadran</li>
+          <li data-en="Dashboard with monthly sales, top customers and products to restock">Panel con las ventas del mes, los mejores clientes y qué reponer</li>
+          <li data-en="Read-only SQL queries from the dashboard itself">Consultas SQL de solo lectura desde el propio panel</li>
+          <li data-en="Login with two roles; in the demo, the database runs in your browser">Acceso con dos tipos de usuario; en la demo, la base de datos corre en tu navegador</li>
+        </ul>
+        <div class="chips"><span>PostgreSQL</span><span>SQL</span><span>Node.js</span><span>JavaScript</span></div>
+        <a class="link" href="https://excel-a-base-de-datos.julian-dev-es.workers.dev" target="_blank" rel="noopener" data-en="Try the demo (in Spanish) →">Probar la demo →</a>
+      </div>
+    </article>
+
+    <article class="p" style="--acc:#21a366">
+      <div class="p__img"><img src="img/excel.jpg" alt="Informe mensual de Excel con gráficos" data-en-alt="Monthly Excel report with charts" loading="lazy"></div>
+      <div class="p__body">
+        <span class="tag" data-en="Automation · demo">Automatización · demo</span>
+        <h2 data-en="Excel report in seconds">Informe de Excel en segundos</h2>
+        <p data-en="What used to take hours, in one click.">Lo que antes llevaba horas, con un clic.</p>
+        <ul>
+          <li data-en="Reads the members spreadsheet and builds the monthly report">Lee el Excel de socios y crea el informe del mes</li>
+          <li data-en="Charts, overdue payments and members at risk of leaving">Gráficos, morosos y socios en riesgo de baja</li>
+          <li data-en="A ready-to-send reminder email for each late payer">Un email de recordatorio listo para cada moroso</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>openpyxl</span><span>Excel</span></div>
+      </div>
+    </article>
+  </main>
+
+  <section class="servicios" id="servicios">
+    <div class="wrap">
+      <h2 class="titulo" data-en="What can I do for your business?">¿Qué puedo hacer por tu negocio?</h2>
+      <div class="grid">
+        <div><b data-en="Websites and landing pages">Webs y landing pages</b><span data-en="Fast, good-looking and built for mobile.">Rápidas, bonitas y pensadas para el móvil.</span></div>
+        <div><b data-en="WhatsApp bots">Bots de WhatsApp</b><span data-en="They answer and take bookings for you, with AI.">Atienden y reservan por ti, con IA.</span></div>
+        <div><b data-en="Website chatbots">Chatbots para tu web</b><span data-en="They answer your customers 24/7.">Responden a tus clientes 24/7.</span></div>
+        <div><b data-en="Automation">Automatizaciones</b><span data-en="Excel files, databases and reports that build themselves.">Excel, bases de datos e informes que se hacen solos.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="wrap contacto__in">
+      <h2 class="titulo" data-en="Shall we build yours?">¿Hacemos el tuyo?</h2>
+      <p data-en="Tell me what you need and I'll tell you how I'd build it, how long it would take and what it would cost. I reply in Spanish or English.">Cuéntame qué necesitas y te digo cómo lo haría, cuánto tardaría y cuánto costaría.</p>
+      <div class="contacto__botones">
+        <a class="btn" href="https://www.instagram.com/julian.dev_/" target="_blank" rel="noopener" data-en="Message me on Instagram">Escríbeme por Instagram</a>
+        <a class="btn btn--ghost" href="https://www.workana.com/freelancer/6557629f244bf16515eab78d7877e393" target="_blank" rel="noopener" data-en="Hire me on Workana">Contrátame en Workana</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie"><div class="wrap">© <span id="anio">2026</span> Julián Graña</div></footer>
+
+  <script>
+    // Idioma: ?lang=en|es en la dirección > elección guardada > idioma del navegador
+    (function () {
+      var boton = document.getElementById("lang");
+      var textos = document.querySelectorAll("[data-en]");
+      var html = document.querySelectorAll("[data-en-html]");
+      var alts = document.querySelectorAll("[data-en-alt]");
+      textos.forEach(function (el) { el.dataset.es = el.textContent; });
+      html.forEach(function (el) { el.dataset.esHtml = el.innerHTML; });
+      alts.forEach(function (el) { el.dataset.esAlt = el.alt; });
+
+      function aplicar(idioma) {
+        var en = idioma === "en";
+        document.documentElement.lang = idioma;
+        textos.forEach(function (el) { el.textContent = en ? el.dataset.en : el.dataset.es; });
+        html.forEach(function (el) { el.innerHTML = en ? el.dataset.enHtml : el.dataset.esHtml; });
+        alts.forEach(function (el) { el.alt = en ? el.dataset.enAlt : el.dataset.esAlt; });
+        boton.textContent = en ? "ES" : "EN";
+        document.title = en ? "Julián Graña · Portfolio (EN)" : "Julián Graña · Portfolio";
+      }
+
+      var pedido = new URLSearchParams(location.search).get("lang");
+      var guardado = null;
+      try { guardado = localStorage.getItem("idioma"); } catch (e) {}
+      var inicial = (pedido === "en" || pedido === "es") ? pedido
+        : guardado || ((navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en");
+      aplicar(inicial);
+
+      boton.addEventListener("click", function () {
+        var nuevo = document.documentElement.lang === "en" ? "es" : "en";
+        aplicar(nuevo);
+        try { localStorage.setItem("idioma", nuevo); } catch (e) {}
+      });
+      document.getElementById("anio").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

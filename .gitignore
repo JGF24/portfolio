@@ -1,0 +1,11 @@
+# Solo se sube la web (web/) y sus scripts (herramientas/).
+# El material de Instagram y las copias se quedan en local.
+.wrangler/
+carrusel/
+carrusel-ayuda/
+copias_seguridad/
+reel/
+reel-*/
+semana-*/
+__pycache__/
+*.pyc
