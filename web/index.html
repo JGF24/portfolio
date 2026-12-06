@@ -150,6 +150,12 @@
         </ul>
         <div class="chips"><span>Next.js</span><span>TypeScript</span><span>WhatsApp API</span><span data-en="AI (Claude)">IA (Claude)</span></div>
       </div>
+      <figure class="p__demo">
+        <video controls muted playsinline preload="none" poster="img/bot-whatsapp-poster.png" width="1280" height="720" aria-label="Demo del asistente de WhatsApp con IA" data-en-label="Demo of the AI WhatsApp assistant">
+          <source src="img/bot-whatsapp-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption data-en="52-second demo recorded in the bot's web simulator, which runs the same logic as the real WhatsApp integration. The class bookings shown in the video are quoted separately.">Demo de 52 s grabada en el simulador web del bot, que usa la misma lógica que el WhatsApp real. Las reservas de clases que se ven en el vídeo se presupuestan aparte.</figcaption>
+      </figure>
     </article>
 
     <article class="p" style="--acc:#ff5a1f">
@@ -277,9 +283,11 @@
       var textos = document.querySelectorAll("[data-en]");
       var html = document.querySelectorAll("[data-en-html]");
       var alts = document.querySelectorAll("[data-en-alt]");
+      var labels = document.querySelectorAll("[data-en-label]");
       textos.forEach(function (el) { el.dataset.es = el.textContent; });
       html.forEach(function (el) { el.dataset.esHtml = el.innerHTML; });
       alts.forEach(function (el) { el.dataset.esAlt = el.alt; });
+      labels.forEach(function (el) { el.dataset.esLabel = el.getAttribute("aria-label"); });
 
       function aplicar(idioma) {
         var en = idioma === "en";
@@ -287,6 +295,7 @@
         textos.forEach(function (el) { el.textContent = en ? el.dataset.en : el.dataset.es; });
         html.forEach(function (el) { el.innerHTML = en ? el.dataset.enHtml : el.dataset.esHtml; });
         alts.forEach(function (el) { el.alt = en ? el.dataset.enAlt : el.dataset.esAlt; });
+        labels.forEach(function (el) { el.setAttribute("aria-label", en ? el.dataset.enLabel : el.dataset.esLabel); });
         boton.textContent = en ? "ES" : "EN";
         document.title = en ? "Julián Graña · Portfolio (EN)" : "Julián Graña · Portfolio";
       }

@@ -46,6 +46,10 @@ main { display: grid; gap: 28px; padding: 32px 0 72px; }
 .p > * { position: relative; }
 .p:nth-child(even) .p__img { order: 2; }
 .p__img img { border-radius: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+/* La ficha par manda la imagen a order:2; el vídeo va detrás de las dos columnas. */
+.p__demo { grid-column: 1 / -1; order: 3; margin: 0; }
+.p__demo video { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); background: #0a0a0c; }
+.p__demo figcaption { margin-top: 10px; color: var(--muted); font-size: .9rem; }
 .p__img--duo { position: relative; padding-right: 22%; }
 .p__img--duo .movil { position: absolute; right: 0; bottom: -10px; width: 26%; border-radius: 18px; border: 5px solid #0a0a0c; }
 .p__img--trio { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
