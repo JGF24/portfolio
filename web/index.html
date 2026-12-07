@@ -31,6 +31,12 @@
         <button class="lang" id="lang" type="button" aria-label="Cambiar idioma / Change language">EN</button>
       </nav>
     </div>
+    <div class="wrap modos-wrap">
+      <nav class="modos" aria-label="Tipo de trabajo" data-en-label="Type of work">
+        <a href="/" data-keep-lang aria-current="page" data-en="My developer work">Mi trabajo como desarrollador</a>
+        <a href="/consultoria" data-keep-lang data-en="My AI consulting work">Mi trabajo como consultor de IA</a>
+      </nav>
+    </div>
   </header>
 
   <section class="hero">
@@ -276,44 +282,6 @@
 
   <footer class="pie"><div class="wrap">© <span id="anio">2026</span> Julián Graña</div></footer>
 
-  <script>
-    // Idioma: ?lang=en|es en la dirección > elección guardada > idioma del navegador
-    (function () {
-      var boton = document.getElementById("lang");
-      var textos = document.querySelectorAll("[data-en]");
-      var html = document.querySelectorAll("[data-en-html]");
-      var alts = document.querySelectorAll("[data-en-alt]");
-      var labels = document.querySelectorAll("[data-en-label]");
-      textos.forEach(function (el) { el.dataset.es = el.textContent; });
-      html.forEach(function (el) { el.dataset.esHtml = el.innerHTML; });
-      alts.forEach(function (el) { el.dataset.esAlt = el.alt; });
-      labels.forEach(function (el) { el.dataset.esLabel = el.getAttribute("aria-label"); });
-
-      function aplicar(idioma) {
-        var en = idioma === "en";
-        document.documentElement.lang = idioma;
-        textos.forEach(function (el) { el.textContent = en ? el.dataset.en : el.dataset.es; });
-        html.forEach(function (el) { el.innerHTML = en ? el.dataset.enHtml : el.dataset.esHtml; });
-        alts.forEach(function (el) { el.alt = en ? el.dataset.enAlt : el.dataset.esAlt; });
-        labels.forEach(function (el) { el.setAttribute("aria-label", en ? el.dataset.enLabel : el.dataset.esLabel); });
-        boton.textContent = en ? "ES" : "EN";
-        document.title = en ? "Julián Graña · Portfolio (EN)" : "Julián Graña · Portfolio";
-      }
-
-      var pedido = new URLSearchParams(location.search).get("lang");
-      var guardado = null;
-      try { guardado = localStorage.getItem("idioma"); } catch (e) {}
-      var inicial = (pedido === "en" || pedido === "es") ? pedido
-        : guardado || ((navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en");
-      aplicar(inicial);
-
-      boton.addEventListener("click", function () {
-        var nuevo = document.documentElement.lang === "en" ? "es" : "en";
-        aplicar(nuevo);
-        try { localStorage.setItem("idioma", nuevo); } catch (e) {}
-      });
-      document.getElementById("anio").textContent = new Date().getFullYear();
-    })();
-  </script>
+  <script src="idioma.js"></script>
 </body>
 </html>
