@@ -1,10 +1,10 @@
 # Portfolio para Instagram
 
-> **English:** Source of my freelance portfolio website, live at https://julian-dev.pages.dev. It is hand-written HTML and CSS with no framework, bilingual (Spanish and English), and shows 11 projects: websites, web and mobile apps with payments and databases, WhatsApp bots with AI, and automations. The site is in `web/`, and `herramientas/` holds the small Python scripts that generate its images. The Instagram material described below is kept locally and is not in this repository.
+> **English:** Source of my freelance portfolio website, live at https://julian-dev.pages.dev. It is hand-written HTML and CSS with no framework, bilingual (Spanish and English), and shows 12 projects: websites, web and mobile apps with payments and databases, WhatsApp bots with AI, and automations. The site is in `web/`, and `herramientas/` holds the small Python scripts that generate its images. The Instagram material described below is kept locally and is not in this repository.
 >
 > **Español:** en este repositorio está la web del portafolio (`web/`) y los scripts que generan sus imágenes (`herramientas/`). El material de Instagram que se describe abajo (carruseles y reels) se queda en local y no está subido.
 
-Portfolio de Julián (sin el bot de Inversion), en dos formatos: la web, con 11 proyectos, y el carrusel de Instagram, con 9 (la app móvil y «De Excel a base de datos» solo están en la web).
+Portfolio de Julián (sin el bot de Inversion), en dos formatos: la web, con 12 proyectos, y el carrusel de Instagram, con 9 (la app móvil, la web en WordPress y «De Excel a base de datos» solo están en la web).
 
 | Carpeta | Qué es |
 |---|---|
@@ -42,11 +42,14 @@ Portfolio de Julián (sin el bot de Inversion), en dos formatos: la web, con 11 
 9. Aplicación de gestión para un gimnasio (demo, Forja Gestión): en la web y en el carrusel va en cuarto lugar, después de Psaber. Enlaza a https://forja-gestion.julian-dev-es.workers.dev. Añadida el 28/11/2026.
 10. App móvil para los socios de un gimnasio (demo, Forja App): solo en la web, en quinto lugar, después de la aplicación de gestión. Enlaza a https://forja-app.julian-dev-es.workers.dev. Añadida el 2/12/2026.
 11. De Excel a base de datos (demo, La Molienda): solo en la web, en décimo lugar, antes del informe de Excel. Enlaza a https://excel-a-base-de-datos.julian-dev-es.workers.dev. El código está en `Desktop\Freelance\plantillas\excel-a-postgres`. Añadida el 3/12/2026.
+12. Web de gimnasio en WordPress con reservas y tienda (demo, Forja Gym): solo en la web, en sexto lugar, después de la app móvil. Enlaza a la demo de `web/wordpress/` (https://julian-dev.pages.dev/wordpress/), que monta WordPress dentro del navegador con WordPress Playground y no necesita servidor. Esa carpeta no se edita a mano: se vuelve a generar con `node herramientas/publicar-demo.mjs <ruta de web/wordpress>` desde `Desktop\Proyectos\forja-wordpress`, donde está el código. Las imágenes de la ficha salen de su carpeta `capturas`. Añadida el 10/12/2026.
 
 Las capturas salen de `Desktop\Freelance\capturas`, y las imágenes recortadas y reducidas están en `web/img/`.
 
 ## Publicada
 La web está en **https://julian-dev.pages.dev**, en el proyecto `julian-dev` de Cloudflare Pages de tu cuenta. El botón de contacto lleva a instagram.com/julian.dev_.
+
+Desde el 10/12/2026 la cabecera habla del resultado para el cliente, debajo va la valoración de Pablo (Psaber) copiada literal de Workana, y la sección de servicios son tres paquetes con precio «desde» y plazo (web con reservas 250 €, bot de WhatsApp 300 €, sistema completo 900 €). Los precios los aprobó Julián; si cambian, se cambian en `web/index.html`, en español y en inglés.
 
 Es bilingüe: cada texto tiene su traducción en el atributo `data-en` (o `data-en-html` y `data-en-alt`). Si cambias un texto, cambia también su inglés.
 

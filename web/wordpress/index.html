@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forja Gym · demo en WordPress</title>
+<meta name="description" content="Demo de la web de Forja Gym en WordPress: tema y plugin de reservas propios, y tienda WooCommerce. Se monta dentro de tu navegador.">
+<style>
+	html, body { height: 100%; margin: 0; background: #0d0d0f; color: #f3f1ec; font: 14px/1.4 system-ui, sans-serif; }
+	body { display: flex; flex-direction: column; }
+	#barra { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 0 14px; border-bottom: 1px solid #2c2c34; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+	#barra strong { color: #ff5a1f; letter-spacing: .06em; }
+	#barra button { padding: 6px 12px; border: 1px solid #2c2c34; border-radius: 999px; background: #17171b; color: inherit; font: inherit; cursor: pointer; }
+	#barra button:hover:not(:disabled), #barra button:focus-visible { border-color: #ff5a1f; }
+	#barra button:disabled { opacity: .45; cursor: default; }
+	#estado { margin-left: auto; padding-left: 10px; color: #a4a4ad; }
+	#marco { position: relative; flex: 1; min-height: 0; }
+	iframe { display: block; width: 100%; height: 100%; border: 0; background: #0d0d0f; }
+	#cargando { position: absolute; inset: 0; display: grid; place-content: center; gap: 14px; padding: 24px; background: #0d0d0f; text-align: center; }
+	#cargando[hidden] { display: none; }
+	#cargando h1 { margin: 0; font-size: 1.5rem; }
+	#cargando p { max-width: 34rem; margin: 0 auto; color: #a4a4ad; font-size: 1rem; }
+	#avance { width: min(22rem, 80vw); height: 6px; margin: 6px auto 0; border-radius: 999px; background: #2c2c34; overflow: hidden; }
+	#avance span { display: block; width: 4%; height: 100%; border-radius: inherit; background: #ff5a1f; transition: width .4s ease; }
+	body.limpio #barra { display: none; }
+</style>
+</head>
+<body>
+<!--
+	WordPress entero dentro del navegador, sin servidor: esta página incrusta
+	WordPress Playground y le pasa el tema, el plugin y el contenido de ejemplo
+	(los .zip y blueprint-web.json que tiene al lado).
+
+	Con ?limpio en la dirección se esconde la barra (para capturas) y con
+	?ir=/tienda/ se abre directamente esa página.
+-->
+<nav id="barra" aria-label="Páginas de la demo">
+	<strong>FORJA GYM</strong>
+	<button type="button" data-ir="/" disabled>Portada</button>
+	<button type="button" data-ir="/horario/" disabled>Horario y reservas</button>
+	<button type="button" data-ir="/tienda/" disabled>Tienda</button>
+	<button type="button" data-ir="/inicio-elementor/" disabled>Portada con Elementor</button>
+	<button type="button" data-ir="/wp-admin/admin.php?page=forja-reservas" disabled>Escritorio</button>
+	<span id="estado" role="status">Cargando WordPress…</span>
+</nav>
+<div id="marco">
+	<iframe id="wp" title="WordPress"></iframe>
+	<div id="cargando">
+		<h1>Montando la web de Forja Gym</h1>
+		<p>Es un WordPress de verdad que se instala dentro de tu navegador, con el tema, el plugin de reservas y la tienda. Tarda alrededor de un minuto y nada de lo que hagas se guarda: al recargar empieza de cero.</p>
+		<div id="avance"><span></span></div>
+	</div>
+</div>
+
+<script type="module">
+	const estado = document.getElementById( 'estado' );
+	const cargando = document.getElementById( 'cargando' );
+	const avance = document.querySelector( '#avance span' );
+	const botones = [ ...document.querySelectorAll( '#barra button' ) ];
+	const parametros = new URLSearchParams( location.search );
+
+	if ( parametros.has( 'limpio' ) ) {
+		document.body.classList.add( 'limpio' );
+	}
+
+	try {
+		const { startPlaygroundWeb } = await import( 'https://playground.wordpress.net/client/index.js' );
+
+		// La receta es la misma que usa playground.wordpress.net, pero los .zip
+		// que están en este mismo sitio se leen aquí y se le entregan ya descargados.
+		const receta = await ( await fetch( 'blueprint-web.json' ) ).json();
+		if ( parametros.get( 'ir' ) ) {
+			receta.landingPage = parametros.get( 'ir' );
+		}
+
+		for ( const paso of receta.steps ) {
+			for ( const clave of [ 'themeData', 'pluginData', 'zipFile' ] ) {
+				const recurso = paso[ clave ];
+				if ( ! recurso || 'url' !== recurso.resource ) {
+					continue;
+				}
+				const destino = new URL( recurso.url, location.href );
+				if ( destino.origin === location.origin ) {
+					const respuesta = await fetch( destino );
+					if ( ! respuesta.ok ) {
+						throw new Error( 'Falta ' + destino.pathname );
+					}
+					paso[ clave ] = {
+						resource: 'literal',
+						name: destino.pathname.split( '/' ).pop(),
+						contents: new Uint8Array( await respuesta.arrayBuffer() ),
+					};
+				}
+			}
+		}
+
+		const total = receta.steps.length;
+		let hechos = 0;
+
+		const cliente = await startPlaygroundWeb( {
+			iframe: document.getElementById( 'wp' ),
+			remoteUrl: 'https://playground.wordpress.net/remote.html',
+			blueprint: receta,
+			onBlueprintStepCompleted: () => {
+				hechos += 1;
+				estado.textContent = `Montando la web: paso ${ hechos } de ${ total }`;
+				avance.style.width = Math.round( ( hechos / total ) * 100 ) + '%';
+			},
+		} );
+		await cliente.isReady();
+
+		window.forja = cliente;
+		estado.textContent = 'Lista';
+		cargando.hidden = true;
+
+		for ( const boton of botones ) {
+			boton.disabled = false;
+			boton.addEventListener( 'click', () => cliente.goTo( boton.dataset.ir ) );
+		}
+	} catch ( error ) {
+		window.forjaError = String( error && error.stack ? error.stack : error );
+		estado.textContent = 'No se ha podido montar';
+		cargando.querySelector( 'h1' ).textContent = 'No se ha podido montar la demo';
+		cargando.querySelector( 'p' ).textContent = 'Prueba a recargar la página o a abrirla en un ordenador con Chrome, Edge o Firefox al día. (' + ( error && error.message ? error.message : error ) + ')';
+		console.error( error );
+	}
+</script>
+</body>
+</html>
