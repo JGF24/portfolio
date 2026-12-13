@@ -78,6 +78,19 @@ main { display: grid; gap: 28px; padding: 32px 0 72px; }
 .link { display: inline-block; margin-top: 18px; font-weight: 700; color: color-mix(in srgb, var(--acc) 55%, white); }
 .link:hover { text-decoration: underline; }
 
+/* Otros proyectos: apartado pequeño, por debajo de los proyectos para negocios */
+.otros { padding: 0 0 64px; }
+.otros__titulo { font-weight: 800; font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.1; }
+.otros__lead { color: var(--muted); margin-top: 6px; max-width: 620px; }
+.otros__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.otro { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+.otro img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.otro h3 { font-size: 1.15rem; font-weight: 700; }
+.otro p { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+.otro .link { margin-top: 8px; font-size: .92rem; }
+@media (max-width: 860px) { .otros__grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .otro { grid-template-columns: 96px 1fr; gap: 12px; } }
+
 /* Servicios y contacto */
 .titulo { font-weight: 800; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1; }
 .servicios { padding: 64px 0; background: #13161c; border-block: 1px solid var(--line); }
