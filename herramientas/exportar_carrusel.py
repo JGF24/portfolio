@@ -39,17 +39,23 @@ NAVEGADORES = [
 
 def main():
     n = HTML.read_text(encoding="utf-8").count('<section class="slide')
-    navegador = next(p for p in NAVEGADORES if os.path.exists(p))
     SALIDA.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
+    # ignore_cleanup_errors: un navegador que falla puede dejar archivos abiertos en su perfil temporal.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         captura = Path(tmp) / "todo.png"
-        subprocess.run([
-            navegador, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-            f"--user-data-dir={tmp}", "--force-device-scale-factor=1",
-            "--virtual-time-budget=15000",
-            f"--window-size={ANCHO},{ALTO * n}",
-            f"--screenshot={captura}", HTML.as_uri(),
-        ], check=True, capture_output=True)
+        # Si un navegador no saca la captura (por ejemplo, Edge a medio actualizar), se prueba el siguiente.
+        for navegador in (p for p in NAVEGADORES if os.path.exists(p)):
+            subprocess.run([
+                navegador, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                f"--user-data-dir={tmp}{os.sep}perfil-{Path(navegador).stem}", "--force-device-scale-factor=1",
+                "--virtual-time-budget=15000",
+                f"--window-size={ANCHO},{ALTO * n}",
+                f"--screenshot={captura}", HTML.as_uri(),
+            ], capture_output=True)
+            if captura.exists():
+                break
+        else:
+            sys.exit("Ningún navegador ha podido sacar la captura.")
         todo = Image.open(captura).convert("RGB")
         for i in range(n):
             todo.crop((0, i * ALTO, ANCHO, (i + 1) * ALTO)).save(SALIDA / f"{i + 1:02d}.png", optimize=True)

@@ -20,6 +20,12 @@ Portfolio de Julián (sin el bot de Inversion), en dos formatos: la web, con 10 
 | `reel-fisioterapia/` | Reel vertical para clínicas, con la demo «FisioMar» (ver `reel-fisioterapia/README.md`). |
 | `reel-restaurante/` | Reel vertical para restaurantes, con la demo «Casa Breogán» (ver `reel-restaurante/README.md`). |
 | `reel-presentacion/` | Reel vertical de presentación para cualquier negocio: las tres demos seguidas, sin salir en cámara (ver `reel-presentacion/README.md`). |
+| `semana-talleres-pastelerias/` | Lo que se sube la semana de talleres y pastelerías (14-20 dic): tres historias, el carrusel «4 errores con los encargos de Navidad» y los textos (ver `semana-talleres-pastelerias/LEEME.md`). |
+| `reel-taller/` | Reel vertical de la web de un taller mecánico, demo Rías Motor (ver `reel-taller/README.md`). |
+| `reel-pasteleria/` | Reel vertical de la web de una pastelería con encargos, demo Pastelería Lareira (ver `reel-pasteleria/README.md`). |
+| `semana-gimnasios/` | Semana de gimnasios, **aplazada** (no subida; gimnasios ya había salido antes): tres historias, el carrusel «Enero está a la vuelta» y los textos (ver `semana-gimnasios/LEEME.md`). |
+| `reel-app-gimnasio/` | Reel vertical de la app para socios de un gimnasio (ver `reel-app-gimnasio/README.md`). |
+| `reel-bot-gimnasio/` | Reel vertical del asistente de WhatsApp de un gimnasio (ver `reel-bot-gimnasio/README.md`). |
 | `reel/` | Reel vertical que enseña cómo funciona Forja Gestión, con su guion y su texto (ver `reel/README.md`). |
 | `herramientas/exportar_carrusel.py` | Vuelve a generar las PNG después de cambiar el HTML. |
 | `herramientas/imagen_forja_app.py` | Monta la imagen de la ficha de la app móvil (`web/img/forja-app.jpg`) con tres capturas de la app. |
