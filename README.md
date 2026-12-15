@@ -1,10 +1,10 @@
 # Portfolio para Instagram
 
-> **English:** Source of my freelance portfolio website, live at https://julian-dev.pages.dev. It is hand-written HTML and CSS with no framework, bilingual (Spanish and English), and shows 10 projects for businesses (websites, web and mobile apps with payments and databases, WhatsApp bots with AI, and automations), plus two of my own tools in a small "Other projects" section. The site is in `web/`, and `herramientas/` holds the small Python scripts that generate its images. The Instagram material described below is kept locally and is not in this repository.
+> **English:** Source of my freelance portfolio website, live at https://julian-dev.pages.dev. It is hand-written HTML and CSS with no framework, bilingual (Spanish and English), and shows 11 projects for businesses, led by Agenda Local (websites, web and mobile apps with payments and databases, WhatsApp bots with AI, and automations), plus two of my own tools in a small "Other projects" section. The site is in `web/`, and `herramientas/` holds the small Python scripts that generate its images. The Instagram material described below is kept locally and is not in this repository.
 >
 > **Español:** en este repositorio está la web del portafolio (`web/`) y los scripts que generan sus imágenes (`herramientas/`). El material de Instagram que se describe abajo (carruseles y reels) se queda en local y no está subido.
 
-Portfolio de Julián (sin el bot de Inversion), en dos formatos: la web, con 10 proyectos para negocios y un apartado pequeño «Otros proyectos», y el carrusel de Instagram, con 9 (la app móvil, la web en WordPress y «De Excel a base de datos» solo están en la web).
+Portfolio de Julián (sin el bot de Inversion), en dos formatos: la web, con 11 proyectos para negocios y un apartado pequeño «Otros proyectos», y el carrusel de Instagram, con 9 (la app móvil, la web en WordPress y «De Excel a base de datos» solo están en la web).
 
 | Carpeta | Qué es |
 |---|---|
@@ -37,7 +37,7 @@ Portfolio de Julián (sin el bot de Inversion), en dos formatos: la web, con 10 
 3. Para el inglés, cambia también `carrusel/carrusel-en.html` y ejecuta `python herramientas/exportar_carrusel.py en` (sale en `carrusel/png-en/`).
 
 ## Proyectos
-Desde el 13/12/2026, CuentaLimpia y Sórteamelo ya no van entre los proyectos principales de la web, porque son herramientas propias y no el tipo de web que se vende a un negocio. Están en el apartado «Otros proyectos» (`#otros-proyectos`), con fichas pequeñas que usan `<article class="otro">`, así que `imagen_og.py` no las cuenta. El hueco de proyecto estrella queda para Agenda Local cuando esté publicada.
+Desde el 13/12/2026, CuentaLimpia y Sórteamelo ya no van entre los proyectos principales de la web, porque son herramientas propias y no el tipo de web que se vende a un negocio. Están en el apartado «Otros proyectos» (`#otros-proyectos`), con fichas pequeñas que usan `<article class="otro">`, así que `imagen_og.py` no las cuenta. Desde el 15/12/2026, el primer proyecto es **Agenda Local**, como proyecto estrella: ocupa todo el ancho (`<article class="p" data-destacado>`, para que `imagen_og.py` lo siga contando) y enlaza a la demo en vivo, https://agenda-local.julian-dev-es.workers.dev, y al código, JGF24/agenda-local. Sus tres capturas (`web/img/agenda-local-*.jpg`) salen de `docs/capturas` de ese repo.
 
 1. CuentaLimpia (web propia, cuentalimpia.es)
 2. Sórteamelo (web propia, sorteamelo.es)
