@@ -25,6 +25,11 @@ ANCHO, ALTO = 1200, 630          # tamaño de la imagen para compartir
 ESCALA = 0.65                    # la portada (1080 de ancho) se reduce a 702 y se centra
 DESDE = 148                      # se salta la franja de arriba de la portada («Julián Graña · Portfolio»)
 FONDO = (16, 17, 21)             # el mismo fondo que la portada
+CAPTURAS = {                     # captura de la portada del carrusel → captura de Agenda Local
+    "sorteamelo.jpg": "agenda-local-estadisticas.jpg",
+    "cuentalimpia.jpg": "agenda-local-web.jpg",
+}
+ESTILO_CAPTURAS = ".collage .browser img.al { height: 315px; object-fit: cover; object-position: left top; }"
 
 
 def main():
@@ -35,6 +40,11 @@ def main():
     cabecera = html[: html.index("<body>")]
     portada = re.search(r'<section class="slide cover">.*?</section>', html, re.S).group(0)
     portada = re.sub(r'<p class="sub">.*?</p>', f'<p class="sub">{texto}</p>', portada, count=1, flags=re.S)
+    # El proyecto estrella de la web es Agenda Local: sus capturas sustituyen a las de la portada del carrusel
+    # (que no se toca). Son anchas (1536x639), así que se recortan a la proporción de las originales.
+    for viejo, nuevo in CAPTURAS.items():
+        portada = portada.replace(f'src="../web/img/{viejo}"', f'class="al" src="../web/img/{nuevo}"')
+    cabecera = cabecera.replace("</style>", f"{ESTILO_CAPTURAS}\n</style>", 1)
 
     # El archivo temporal va en la carpeta del carrusel para que las imágenes (../web/img/…) se encuentren.
     temporal = CARRUSEL.parent / "_og.html"
